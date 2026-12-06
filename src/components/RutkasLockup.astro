@@ -1,0 +1,134 @@
+---
+import RutkasMark from './RutkasMark.astro';
+
+interface Props {
+  word?: string;
+  sublabel?: string;
+  size?: string;
+  withMark?: boolean;
+  mono?: boolean;
+  class?: string;
+}
+
+const {
+  word = 'rutkas',
+  sublabel = 'DESIGN',
+  size = '44px',
+  withMark = true,
+  mono = false,
+  class: className,
+} = Astro.props;
+---
+
+<span
+  class:list={['rutkas-lockup', { 'rutkas-lockup--mono': mono }, className]}
+  style={`--s: ${size}`}
+  aria-label={`${word} ${sublabel}`}
+>
+  {withMark && (
+    <span class="rutkas-lockup__mark" aria-hidden="true">
+      <RutkasMark size="100%" mono={mono} />
+    </span>
+  )}
+  <span class="rutkas-lockup__stack" aria-hidden="true">
+    <span class="rutkas-lockup__word">{word}</span>
+    <span class="rutkas-lockup__gap"></span>
+    <span class="rutkas-lockup__row">
+      <span class="rutkas-lockup__stripes-wrap">
+        <span class="rutkas-lockup__stripes">
+          <span class="rutkas-lockup__bar rutkas-lockup__bar--teal"></span>
+          <span class="rutkas-lockup__bar rutkas-lockup__bar--orange"></span>
+          <span class="rutkas-lockup__bar rutkas-lockup__bar--mustard"></span>
+        </span>
+      </span>
+      <span class="rutkas-lockup__sub">{sublabel}</span>
+    </span>
+  </span>
+</span>
+
+<style>
+  .rutkas-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--s) * 0.22);
+    color: var(--ink);
+    font-family: var(--font-display);
+    user-select: none;
+  }
+
+  .rutkas-lockup--mono {
+    color: inherit;
+  }
+
+  .rutkas-lockup__mark {
+    display: inline-flex;
+    width: calc(var(--s) * 0.97);
+    height: calc(var(--s) * 0.97);
+    flex-shrink: 0;
+  }
+
+  .rutkas-lockup__stack {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  .rutkas-lockup__word {
+    font-size: var(--s);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.73;
+    height: calc(var(--s) * 0.73);
+  }
+
+  .rutkas-lockup__gap {
+    height: calc(var(--s) * 0.1);
+  }
+
+  .rutkas-lockup__row {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--s) * 0.12);
+    height: calc(var(--s) * 0.14);
+    width: 0;
+    min-width: 100%;
+  }
+
+  .rutkas-lockup__stripes-wrap {
+    flex: 1;
+    min-width: 0;
+    margin-left: calc(var(--s) * 0.056);
+  }
+
+  .rutkas-lockup__stripes {
+    display: flex;
+    gap: calc(var(--s) * 0.07);
+    height: calc(var(--s) * 0.14);
+  }
+
+  .rutkas-lockup__bar {
+    flex: 1;
+    clip-path: polygon(
+      calc(var(--s) * 0.07) 0,
+      100% 0,
+      calc(100% - var(--s) * 0.07) 100%,
+      0 100%
+    );
+  }
+
+  .rutkas-lockup__bar--teal { background: var(--teal); }
+  .rutkas-lockup__bar--orange { background: var(--orange); }
+  .rutkas-lockup__bar--mustard { background: var(--mustard); }
+
+  .rutkas-lockup--mono .rutkas-lockup__bar {
+    background: currentColor;
+  }
+
+  .rutkas-lockup__sub {
+    font-size: calc(var(--s) * 0.19);
+    line-height: calc(var(--s) * 0.14);
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    margin-right: -0.33em;
+    text-transform: uppercase;
+  }
+</style>

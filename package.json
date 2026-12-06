@@ -1,0 +1,19 @@
+{
+  "name": "www-rutkas-com",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "start": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.5.1",
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/inter-tight": "^5.2.5",
+    "astro": "^5.16.0"
+  }
+}
